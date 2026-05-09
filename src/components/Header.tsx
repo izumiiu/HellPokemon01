@@ -1,11 +1,14 @@
 
-export default function Header(){
+interface HeaderProps{
+    title:string;
+}
 
+export default function Header({title}:HeaderProps){
 
     return (
         <>
         <h1>
-            Pokemon search info
+            {title}
         </h1>
         </>
     );

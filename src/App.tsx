@@ -1,23 +1,26 @@
 import { useState } from 'react'
+import { useEffect } from 'react';
 import Header from './components/Header';
-import Pokemonsearch from './components/Pokemonsearch';
-import Getalldatapoke from './components/Getalldata';
-import Showpokemoninfo from './components/Showpokemoninfo';
+
 
 
 function App() {
 
+  function getPokemonInfo(){
+
+  }
+
   return (
     <>
-    <Header/>
+    <Header title='Pokemon information searcher'/>
     <hr />
-    <Pokemonsearch/>
-    <hr/>
-    <Showpokemoninfo/>
-    <hr />
-    <Getalldatapoke/>
+    <form onSubmit={getPokemonInfo}>
+      <label>PokemonName:</label>
+      <input type="text" />
+      <button type='submit'>submit</button>
+    </form>
 
-
+  
     </>
   );
 }
