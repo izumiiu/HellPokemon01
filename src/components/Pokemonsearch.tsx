@@ -1,10 +1,15 @@
 import { useState, type FormEvent } from "react";
 import { useEffect } from "react";
+import { type Pokemoninfo } from "../App";
 
-export default function Pokemonsearch() {
+interface ChildProps {
+  onSendData: (value: Pokemoninfo) => void;
+}
+
+export default function Pokemonsearch({onSendData}:ChildProps) {
   const [pokeName, setPokename] = useState<string>("");
   const [finalPokeName, setFinalPokeName] = useState<string>("");
-  const [pokemonStats, setPokemonStats] = useState();
+  // const [pokemonStats, setPokemonStats] = useState();
 
   useEffect(() => {
     if (!finalPokeName) return;
@@ -15,6 +20,15 @@ export default function Pokemonsearch() {
       );
       const mainPokeInfo = await pokeInfo.json();
       console.log(mainPokeInfo);
+
+      const pokemonData:Pokemoninfo = {
+        name: mainPokeInfo.name,
+        height: mainPokeInfo.height,
+        weight: mainPokeInfo.weight,
+        sprites: mainPokeInfo.sprites.front_default
+
+      }
+      onSendData(pokemonData);
     }
 
     fetchPokemon();
